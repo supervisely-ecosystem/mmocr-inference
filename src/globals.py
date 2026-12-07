@@ -33,13 +33,43 @@ DET_MODEL = "DBNetpp"
 REC_MODEL = "RobustScanner"
 sly.logger.info(f"Detection model: {DET_MODEL}, recognition model: {REC_MODEL}")
 
+
+def gpu_is_supported() -> bool:
+    """Checks that this torch build has kernels for the GPU's architecture.
+
+    A kernel built for sm_XY runs on any GPU of the same major version with minor >= Y,
+    and PTX (compute_XY) is JIT-compiled for any GPU with capability >= XY.
+
+    :return: True if the GPU can run this torch build's kernels.
+    :rtype: bool
+    """
+    major, minor = torch.cuda.get_device_capability()
+    capability = major * 10 + minor
+    for arch in torch.cuda.get_arch_list():
+        kind, _, version = arch.partition("_")
+        if not version.isdigit():
+            continue
+        version = int(version)
+        if kind == "sm" and version // 10 == major and version % 10 <= minor:
+            return True
+        if kind == "compute" and version <= capability:
+            return True
+    return False
+
+
 # Automatically detect if CUDA is available and set the device.
 if not torch.cuda.is_available():
     DEVICE = "cpu"
     sly.logger.info("GPU is not available. Using CPU.")
+elif not gpu_is_supported():
+    DEVICE = "cpu"
+    sly.logger.warning(
+        f"GPU {torch.cuda.get_device_name()} (sm_{''.join(map(str, torch.cuda.get_device_capability()))}) "
+        f"is not supported by this torch build ({' '.join(torch.cuda.get_arch_list())}). Using CPU."
+    )
 else:
     DEVICE = "cuda"
-    sly.logger.info("GPU is available. Using CUDA.")
+    sly.logger.info(f"GPU is available. Using CUDA on {torch.cuda.get_device_name()}.")
 
 BATCH_SIZE = 1
 sly.logger.info(f"Device: {DEVICE}, batch size: {BATCH_SIZE}")
