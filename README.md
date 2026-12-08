@@ -18,6 +18,12 @@
 
 <img src="https://github-production-user-asset-6210df.s3.amazonaws.com/118521851/262668367-6392abe9-8176-4c87-8533-115ed537049e.png">
 
+## Legacy app
+
+For new text detection and recognition workflows, use [PaddleOCR Inference](https://ecosystem.supervisely.com/apps/supervisely-ecosystem/paddleocr-inference). It serves PP-OCRv6 and multilingual PP-OCRv5 recognisers through Predict App and Apply NN to Images Project, with `text` rectangles and `ocr` / `ocr_score` tags.
+
+Existing MMOCR sessions and saved versions remain available.
+
 ## Overview
 
 🔥🔥🔥 Check out our [youtube tutorial](https://youtu.be/g7qfSYkkpUA?si=wKLa1z-0dP3rVhP2) and the [complete guide in our blog](https://supervisely.com/blog/mmocr/):   
