@@ -18,7 +18,7 @@
 
 <img src="https://github-production-user-asset-6210df.s3.amazonaws.com/118521851/262668367-6392abe9-8176-4c87-8533-115ed537049e.png">
 
-Looking for more languages and higher accuracy? Try [Serve PaddleOCR](https://ecosystem.supervisely.com/apps/supervisely-ecosystem/serve-paddleocr).
+Try [Serve PaddleOCR](https://ecosystem.supervisely.com/apps/supervisely-ecosystem/serve-paddleocr)
 
 ## Overview
 
